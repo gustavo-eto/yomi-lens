@@ -1,0 +1,84 @@
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #888;
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+/* Upload area */
+.upload-area {
+  border: 2px dashed #555;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.2s;
+}
+
+.upload-area:hover {
+  border-color: #646cff;
+}
+
+.upload-label {
+  display: block;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+  color: #ccc;
+}
+
+#pdf-input {
+  font-size: 0.9rem;
+}
+
+/* Status messages */
+.error {
+  color: #e05c5c;
+  margin-bottom: 1rem;
+}
+
+.count {
+  color: #888;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Vocabulary table */
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.vocab-table th,
+.vocab-table td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #333;
+}
+
+.vocab-table th {
+  color: #888;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vocab-table tr.clickable-row {
+  cursor: pointer;
+}
+
+.vocab-table tr.clickable-row:hover td {
+  background-color: #2a2a2a;
+}
