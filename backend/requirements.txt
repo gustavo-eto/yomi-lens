@@ -1,0 +1,8 @@
+fastapi==0.111.0
+uvicorn==0.29.0
+python-multipart==0.0.9
+pdfplumber==0.11.0
+jamdict
+jamdict-data
+sudachipy==0.6.8
+sudachidict-core==20240409
