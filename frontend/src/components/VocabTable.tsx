@@ -7,15 +7,14 @@ interface Props {
 }
 
 export function VocabTable({ words }: Props) {
-  // Map of dictionary_form -> translation string (cached after first fetch)
   const [translations, setTranslations] = useState<Record<string, string | null>>({});
-  const [loading, setLoading] = useState<string | null>(null); // which word is loading
+  const [loading, setLoading] = useState<string | null>(null);
 
   if (words.length === 0) return null;
 
   async function handleRowClick(word: Word) {
     const key = word.dictionary_form;
-    if (key in translations || loading === key) return; // already fetched or fetching
+    if (key in translations || loading === key) return;
 
     setLoading(key);
     const translation = await fetchTranslation(key);
@@ -24,14 +23,14 @@ export function VocabTable({ words }: Props) {
   }
 
   return (
-    <table className="vocab-table">
+    <table className="w-full text-sm border-collapse">
       <thead>
         <tr>
-          <th>Word</th>
-          <th>Reading</th>
-          <th>Dictionary Form</th>
-          <th>Type</th>
-          <th>Translation (click row to look up)</th>
+          {["Word", "Reading", "Dictionary Form", "Type", "Translation (click row to look up)"].map((h) => (
+            <th key={h} className="text-left text-xs uppercase tracking-wider text-zinc-500 font-semibold px-3 py-2 border-b border-zinc-700">
+              {h}
+            </th>
+          ))}
         </tr>
       </thead>
       <tbody>
@@ -41,12 +40,18 @@ export function VocabTable({ words }: Props) {
           const isLoading = loading === key;
 
           return (
-            <tr key={i} onClick={() => handleRowClick(w)} className="clickable-row">
-              <td>{w.surface}</td>
-              <td>{w.reading}</td>
-              <td>{w.dictionary_form}</td>
-              <td>{w.part_of_speech}</td>
-              <td>{isLoading ? "..." : (translation ?? "—")}</td>
+            <tr
+              key={i}
+              onClick={() => handleRowClick(w)}
+              className="cursor-pointer hover:bg-zinc-800 transition-colors"
+            >
+              <td className="px-3 py-2 border-b border-zinc-800">{w.surface}</td>
+              <td className="px-3 py-2 border-b border-zinc-800">{w.reading}</td>
+              <td className="px-3 py-2 border-b border-zinc-800">{w.dictionary_form}</td>
+              <td className="px-3 py-2 border-b border-zinc-800 text-zinc-400">{w.part_of_speech}</td>
+              <td className="px-3 py-2 border-b border-zinc-800 text-zinc-300">
+                {isLoading ? "..." : (translation ?? "—")}
+              </td>
             </tr>
           );
         })}

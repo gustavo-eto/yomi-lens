@@ -6,3 +6,5 @@ jamdict
 jamdict-data
 sudachipy==0.6.8
 sudachidict-core==20240409
+openai
+python-dotenv

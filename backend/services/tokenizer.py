@@ -1,8 +1,8 @@
 import sudachipy
 from sudachipy import tokenizer as sudachi_tokenizer, dictionary
 
-# Parts of speech we care about — skip punctuation, symbols, whitespace, etc.
-USEFUL_POS = {"名詞", "動詞", "形容詞", "副詞"}  # noun, verb, adjective, adverb
+# Parts of speech we care about — skip punctuation, symbols, particles, whitespace, etc.
+USEFUL_POS = {"名詞", "動詞", "形容詞", "副詞", "代名詞"}  # noun, verb, adjective, adverb, pronoun
 
 _tokenizer = None
 
@@ -57,8 +57,9 @@ def tokenize(text: str) -> list[dict]:
 
         dictionary_form = m.dictionary_form()
 
-        # Skip single characters and already-seen dictionary forms
-        if len(dictionary_form) < 2 or dictionary_form in seen:
+        # Skip already-seen dictionary forms and pure kana single chars (noise)
+        is_single_kana = len(dictionary_form) == 1 and not any("\u4e00" <= c <= "\u9fff" for c in dictionary_form)
+        if is_single_kana or dictionary_form in seen:
             continue
 
         seen.add(dictionary_form)
@@ -91,5 +92,6 @@ def pos_japanese_to_english(pos: str) -> str:
         "動詞": "verb",
         "形容詞": "adjective",
         "副詞": "adverb",
+        "代名詞": "pronoun",
     }
     return mapping.get(pos, pos)

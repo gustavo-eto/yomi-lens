@@ -19,7 +19,10 @@ export async function extractVocabulary(file: File): Promise<Word[]> {
   const form = new FormData();
   form.append("file", file);
 
-  const res = await fetch(`${API_URL}/extract`, {
+  const isImage = file.type.startsWith("image/");
+  const endpoint = isImage ? "/extract-image" : "/extract";
+
+  const res = await fetch(`${API_URL}${endpoint}`, {
     method: "POST",
     body: form,
   });
